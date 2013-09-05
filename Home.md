@@ -1,1 +1,0 @@
-Welcome to the os_notes wiki!
