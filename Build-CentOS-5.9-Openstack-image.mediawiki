@@ -33,8 +33,12 @@ rpm --root=/mnt/centos-image --import http://mirror.centos.org/centos/RPM-GPG-KE
 
 <li>/mnt/centos-image/etc/fstab</li>
 <pre>
-/dev/vda                /        ext3   defaults                                0       0
-/dev/vdb                /mnt     auto   defaults,nobootwait,comment=cloudconfig 0       2
+/dev/vda                /                       ext3    defaults        0 0
+tmpfs                   /dev/shm                tmpfs   defaults        0 0
+devpts                  /dev/pts                devpts  gid=5,mode=620  0 0
+sysfs                   /sys                    sysfs   defaults        0 0
+proc                    /proc                   proc    defaults        0 0
+/dev/vdb                /mnt   auto   defaults,nobootwait,comment=cloudconfig 0 2
 </pre>
 
 <li>/mnt/centos-image/etc/sysconfig/network</li>
