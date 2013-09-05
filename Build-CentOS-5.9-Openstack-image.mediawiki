@@ -1,5 +1,7 @@
 Build instructions for creating an AMI /AKI /RRI image - based on other peoples work.
+
 I built this on a 5.9 system - it may work on a CentOS 6 server - haven't tried.
+
 ==Create and block file with 1GB size==
 You may want a bigger raw image than this depending on system purpose and stack requirements.
 <pre>
@@ -63,9 +65,17 @@ You will need to copy modprobe.conf from your native 5.9 system - mkinitrd fails
 cp /etc/modprobe.conf from master system into /mnt/centos-images/etc/
 </pre>
 <pre>
+Change root to your mounted system!
+<pre>
 chroot /mnt/centos-image/
+</pre>
+Reset root passwd - delete first or you will get a "Authentication token manipulation error". 
+<pre>
 passwd -d root
 passwd
+</pre>
+Build kernel and ramdisk.
+<pre>
 mkinitrd --with virtio_pci --with virtio_ring --with virtio_blk --with virtio_net --with virtio_balloon --with virtio -f /boot/initramfs-$(ls /lib/modules/).img $(ls /lib/modules/)
 exit
 </pre>
