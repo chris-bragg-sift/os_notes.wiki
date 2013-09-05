@@ -21,6 +21,9 @@ rpm -i --root=/mnt/centos-image --nodeps http://mirror.centos.org/centos/5.9/os/
 
 ==Install the OS==
 <pre>
+yum --installroot=/xen/distro/CentOS5.x86_64 -y install wget bash rootfiles \
+yum pam postfix vim-minimal passwd grub kernel-xen openssh \
+openssh-server openssh-clients
 yum --installroot=/mnt/centos-image install -y rpm-build yum initscripts kernel passwd dhclient openssh-clients openssh-server vim-minimal
 </pre>
 If you have a problem with RPM keys.
