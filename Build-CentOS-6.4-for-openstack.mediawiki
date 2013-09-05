@@ -16,7 +16,7 @@ rpm -i --root=/mnt/centos-image --nodeps http://mirrors.arsc.edu/centos/6/os/x86
 
 ==Install the OS==
 <pre>
-yum --installroot=/mnt/centos-image install -y rpm-build yum initscripts kernel passwd dhclient openssh-clients openssh-server
+yum --installroot=/mnt/centos-image install -y rpm-build yum initscripts kernel passwd dhclient openssh-clients openssh-server vim-minimal vim-common vim-enhanced wget
 </pre>
 If you have a problem with RPM keys.
 <pre>
