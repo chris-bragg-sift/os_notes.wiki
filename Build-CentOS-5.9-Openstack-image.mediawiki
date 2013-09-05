@@ -64,7 +64,6 @@ You will need to copy modprobe.conf from your native 5.9 system - mkinitrd fails
 <pre>
 cp /etc/modprobe.conf from master system into /mnt/centos-images/etc/
 </pre>
-<pre>
 Change root to your mounted system!
 <pre>
 chroot /mnt/centos-image/
