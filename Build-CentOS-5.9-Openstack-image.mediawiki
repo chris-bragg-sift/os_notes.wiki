@@ -75,9 +75,9 @@ Change root to your mounted system!
 <pre>
 chroot /mnt/centos-image/
 </pre>
-Reset root passwd - delete first or you will get a "Authentication token manipulation error". 
+Set the root passwd - if there is a problem  "Authentication token manipulation error" passwd -d root
 <pre>
-passwd -d root
+pwconv
 passwd
 </pre>
 Build kernel and ramdisk.
