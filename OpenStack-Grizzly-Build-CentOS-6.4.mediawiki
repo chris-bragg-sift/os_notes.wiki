@@ -16,8 +16,51 @@ Upgrade the minimal install to Base.
 Bring system right up to date.
 <pre>yum -y update</pre>
 
-Install the required 3rd party repos. I'd like to have used the Havana release but as<br>
-of writing still in beta and would not want to run production systems under it.
+===Setup network interfaces and ISCSI network===
+Specific to my infrastructure here for reference.
+
+Enable ip_forward
+<pre>
+net.ipv4.ip_forward = 1
+</pre>
+
+Add rp_filter disable to sysctl.conf and disable ipv6
+<pre>
+net.ipv4.conf.eth0.rp_filter = 0
+net.ipv4.conf.eth4.rp_filter = 0
+net.ipv4.conf.lo.rp_filter = 0
+net.ipv6.conf.all.disable_ipv6 = 1
+sysctl -p
+</pre>
+
+Setup interfaces
+/etc/sysconfig/network-scripts/ifcfg-eth1
+<pre>
+DEVICE=eth1
+HWADDR=00:23:7D:A2:92:8A
+TYPE=Ethernet
+UUID=bfeba570-a0f7-42ca-9299-3a122e2721c6
+ONBOOT=yes
+NM_CONTROLLED=no
+BOOTPROTO=static
+IPADDR=10.0.20.14
+NETMASK=255.255.255.0
+</pre>
+
+/etc/sysconfig/network-scripts/ifcfg-eth2
+<pre>
+DEVICE=eth2
+HWADDR=00:23:7D:A5:D5:C8
+TYPE=Ethernet
+UUID=4fca9098-f681-4328-b1d7-46997da77ca6
+ONBOOT=yes
+NM_CONTROLLED=no
+BOOTPROTO=static
+IPADDR=10.0.10.14
+NETMASK=255.255.255.0
+</pre>
+
+
 <pre>
 rpm -ivh http://rdo.fedorapeople.org/openstack/openstack-grizzly/rdo-release-grizzly.rpm
 
