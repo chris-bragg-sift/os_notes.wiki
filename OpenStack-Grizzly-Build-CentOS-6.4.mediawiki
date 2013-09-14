@@ -203,3 +203,41 @@ A good test to see if all services and networks come up as expected.
 ===OpenStack installation===
 Install packstack and python lib for networking
  # yum install -y openstack-packstack python-netaddr
+
+===Setup openvswitch===
+
+Install the openvswitch package
+ # yum install openvswitch
+
+if openvswitch is not running when the interfaces restart you will lose connection :D
+ # service openvswitch start
+ # chkconfig openvswitch on
+
+Add new bridge for openstack
+<pre>
+vi /etc/sysconfig/network-scripts/ifcfg-br-ex
+
+DEVICE=br-ex
+DEVICETYPE=ovs
+TYPE=OVSBridge
+BOOTPROTO=static
+IPADDR=172.25.0.14
+NETMASK=255.255.0.0
+ONBOOT=yes
+</pre>
+
+replace the existing eth4 details with new settings.
+<pre>
+vi /etc/sysconfig/network-scripts/ifcfg-eth4
+
+DEVICE=eth4
+TYPE=OVSPort
+DEVICETYPE=ovs
+OVS_BRIDGE=br-ex
+ONBOOT=yes
+NM_CONTROLLED=no
+HWADDR=00:23:7D:A5:D5:CA
+UUID=08a7b0f3-dc60-494c-b9ca-51695a0696b2
+NM_CONTROLLED=no
+IPV6INIT=no
+</pre>
