@@ -241,3 +241,34 @@ UUID=08a7b0f3-dc60-494c-b9ca-51695a0696b2
 NM_CONTROLLED=no
 IPV6INIT=no
 </pre>
+
+New bridge now set up and using openvswitch - remember stopping openvswitch means no connectivity.
+<pre>
+ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 16436 qdisc noqueue state UNKNOWN
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether 00:23:7d:a2:23:3a brd ff:ff:ff:ff:ff:ff
+    inet 172.18.6.14/24 brd 172.18.6.255 scope global eth0
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether 00:23:7d:a2:92:8a brd ff:ff:ff:ff:ff:ff
+    inet 10.0.20.14/24 brd 10.0.20.255 scope global eth1
+4: eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether 00:23:7d:a5:d5:c8 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.10.14/24 brd 10.0.10.255 scope global eth2
+5: eth3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
+    link/ether 00:23:7d:a5:d5:c9 brd ff:ff:ff:ff:ff:ff
+6: eth4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether 00:23:7d:a5:d5:ca brd ff:ff:ff:ff:ff:ff
+7: eth5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
+    link/ether 00:23:7d:a5:d5:cb brd ff:ff:ff:ff:ff:ff
+8: ovs-system: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN
+    link/ether 3e:86:c1:63:7a:21 brd ff:ff:ff:ff:ff:ff
+9: br-ex: <BROADCAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN
+    link/ether 00:23:7d:a5:d5:ca brd ff:ff:ff:ff:ff:ff
+    inet 172.25.0.14/16 brd 172.25.255.255 scope global br-ex
+</pre>
+
+packstack --gen-answer-file and amend for your installation.
+
