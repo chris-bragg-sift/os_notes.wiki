@@ -16,7 +16,8 @@ Upgrade the minimal install to Base.
 Bring system right up to date.
 <pre>yum -y update</pre>
 
-Install the required 3rd party repos.
+Install the required 3rd party repos. I'd like to have used the Havana release but as<br>
+of writing still in beta and would not want to run production systems under it.
 <pre>
 rpm -ivh http://rdo.fedorapeople.org/openstack/openstack-grizzly/rdo-release-grizzly.rpm
 
