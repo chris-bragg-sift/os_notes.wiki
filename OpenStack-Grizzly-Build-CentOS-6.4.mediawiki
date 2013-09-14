@@ -4,11 +4,11 @@ using the Redhat Packstack installation method - with gotcha's and other tips.
 
 ===Install CentOS 6.4===
 Download minimal install image from CentOS and build your server.
-===Install the Base system===
+===Install the Base system and update===
 Upgrade the minimal install to Base.
-<pre>yum groupinstall "Base"</pre>
+<pre>yum -y groupinstall "Base"</pre>
 Bring system right up to date.
-<pre>yum update</pre>
+<pre>yum -y update</pre>
 
 ==Initialize the rpm database==
 <pre>
