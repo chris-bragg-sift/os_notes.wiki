@@ -4,11 +4,23 @@ using the Redhat Packstack installation method - with gotcha's and other tips.
 
 ===Install CentOS 6.4===
 Download minimal install image from CentOS and build your server.
+
+If behind proxy add 
+<pre>proxy=http://172.18.5.92:3128</pre> 
+to yum.conf if uing a proxy server.
+
 ===Install the Base system and update===
 Upgrade the minimal install to Base.
 <pre>yum -y groupinstall "Base"</pre>
 Bring system right up to date.
 <pre>yum -y update</pre>
+
+Install the required 3rd party repos.
+<pre>
+rpm -ivh http://rdo.fedorapeople.org/openstack/openstack-grizzly/rdo-release-grizzly.rpm
+
+rpm -ivh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+</pre>
 
 ==Initialize the rpm database==
 <pre>
