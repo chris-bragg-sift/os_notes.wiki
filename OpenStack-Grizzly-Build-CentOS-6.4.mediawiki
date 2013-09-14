@@ -270,5 +270,5 @@ ip addr
     inet 172.25.0.14/16 brd 172.25.255.255 scope global br-ex
 </pre>
 
-packstack --gen-answer-file and amend for your installation.
+packstack --gen-answer-file=officecc01 and amend for your installation.
 
