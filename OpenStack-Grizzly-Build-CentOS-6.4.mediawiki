@@ -1,13 +1,14 @@
 ==Compute Controller/Node All in one==
-Instructions on building a complete Grizzly installation for CentOS 6.4
+Instructions on building a complete Grizzly installation for CentOS 6.4<br>
 using the Redhat Packstack installation method - with gotcha's and other tips.
 
 ===Install CentOS 6.4===
 Download minimal install image from CentOS and build your server.
-<pre>yum update</pre>
 ===Install the Base system===
 Upgrade the minimal install to Base.
 <pre>yum groupinstall "Base"</pre>
+Bring system right up to date.
+<pre>yum update</pre>
 
 ==Initialize the rpm database==
 <pre>
