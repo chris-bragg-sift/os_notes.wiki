@@ -128,6 +128,40 @@ chkconfig iscsid on
 
 Set up multipath.
 
+Add/Edit the multipath.conf file only thing to note get the wwid from raw by
+just running 
+<pre>multipath -ll</pre>
+then update multipath.conf to add readable names.
+eg.
+<pre>
+ multipath {
+                wwid                    3600c0ff000d77531b43f275201000000
+                alias                   officecc01_instances
+                path_grouping_policy    multibus
+                path_selector           "round-robin 0"
+                failback                manual
+                rr_weight               priorities
+                no_path_retry           5
+        }
+</pre>
+
+Start multipath and chkconfig.
+<pre>
+# service multipathd start
+# chkconfig multipathd on
+
+# multipath -ll
+...
+officecc01_instances (3600c0ff000d77531b43f275201000000) dm-6 HP,MSA2012i
+size=205G features='1 queue_if_no_path' hwhandler='0' wp=rw
+`-+- policy='round-robin 0' prio=1 status=active
+  `- 6:0:0:3 sdc 8:32 active ready running
+...
+
+</pre>
+
+Check all working as exp
+
 
 <pre>
 rpm -ivh http://rdo.fedorapeople.org/openstack/openstack-grizzly/rdo-release-grizzly.rpm
