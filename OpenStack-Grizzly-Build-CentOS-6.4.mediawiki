@@ -162,6 +162,16 @@ size=205G features='1 queue_if_no_path' hwhandler='0' wp=rw
 
 Check all working as exp
 
+===Openstack basic requirements before installation===
+Add device for swift storage installation.
+mkfs.ext4 /dev/mapper/swift-storagep1
+
+mount /dev/mapper/swift-storagep1 /srv/node/device1
+
+edit /etc/mtab
+
+copy entry and add to /etc/fstab for persistent mounts<br>
+ change rw to defaults.
 
 <pre>
 rpm -ivh http://rdo.fedorapeople.org/openstack/openstack-grizzly/rdo-release-grizzly.rpm
