@@ -284,16 +284,15 @@ run the following on the compute controller/network controller to manually add.
 
 and thats it.... check that the address is now added to the external bridge and 
 now you have connectivity.
-<code>
+<pre>
 ...
 13: br-ex: <BROADCAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN
     link/ether 00:23:7d:a5:d5:ca brd ff:ff:ff:ff:ff:ff
     inet 172.25.0.14/16 brd 172.25.255.255 scope global br-ex
     inet 172.25.100.1/22 scope global br-ex
 ...
-</code>
+</pre>
 
 ===OpenStack Quantum setup===
 Another nightmare to configure after a self contained install - 
 you may want to add a compute node. Well that is where the trouble begins.
-
