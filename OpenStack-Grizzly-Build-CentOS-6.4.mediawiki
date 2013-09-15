@@ -272,3 +272,17 @@ ip addr
 
 packstack --gen-answer-file=officecc01 and amend for your installation.
 
+===OpenStack Networking Nightmare===
+After literally 3 late nights finally got the problem with connectivity disappearing after
+a reboot.
+
+The answer is very simple when you know how.
+run the following on the compute controller/network controller to manually add.
+  ip add 172.25.100.1/22 dev br-ex
+
+and thats it....
+
+===OpenStack Quantum setup===
+Another nightmare to configure after a self contained install - 
+you may want to add a compute node. Well that is where the trouble begins.
+
