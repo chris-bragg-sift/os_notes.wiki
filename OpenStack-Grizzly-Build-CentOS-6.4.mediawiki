@@ -293,6 +293,6 @@ now you have connectivity.
 ...
 </pre>
 
-===OpenStack Quantum setup===
+===OpenStack Quantum setup - it gets worse===
 Another nightmare to configure after a self contained install - 
 you may want to add a compute node. Well that is where the trouble begins.
