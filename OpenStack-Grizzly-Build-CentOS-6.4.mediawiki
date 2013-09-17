@@ -296,3 +296,9 @@ now you have connectivity.
 ===OpenStack Quantum setup - it gets worse===
 Another nightmare to configure after a self contained install - 
 you may want to add a compute node. Well that is where the trouble begins.
+
+
+===Screw it back to Nova network===
+you must add 
+  iptables -A POSTROUTING -t mangle -p udp --dport 68 -j CHECKSUM --checksum-fill
+for dhcp discover on local compute controller.
