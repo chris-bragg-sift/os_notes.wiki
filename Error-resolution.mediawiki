@@ -1,4 +1,4 @@
-# GlusterFS shared space for vm instances 
+==GlusterFS shared space for vm instances==
 
 Check /var/log/libvirt/libvirtd.log
 
