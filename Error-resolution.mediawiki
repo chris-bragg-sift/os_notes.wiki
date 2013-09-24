@@ -14,3 +14,12 @@ It is the fact SELINUX is enabled. ! disable selinux
  /etc/selinux/config  
 to disabled
  setenforce 0
+
+===Keystone error missing default Member role ===
+You just need to create the role if there is an error in apache log.
+You can create a demo user as well and assign it to the demo project.
+<pre>keystone role-create --name=Member
+keystone user-create --name demo --pass "demo" --email ""
+keystone user-role-add --user-id 4670ababa75d4f4c8a001c140d948a8c --role-id 607b5fafd7b64b10b52b6ea863383d27 --tenant-id 25f2f8121a2f4c1e83c14ee67a174d5a
+</pre>
+
