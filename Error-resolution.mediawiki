@@ -19,8 +19,9 @@ to disabled
 You just need to create the role if there is an error in apache log.
 You can create a demo user as well and assign it to the demo project.
 <pre>keystone role-create --name=Member</pre>
-
-<pre>keystone role-list
+Then you can query the keystone db and create a demo user in the demo tenant.
+<pre>
+keystone role-list
 +----------------------------------+----------+
 |                id                |   name   |
 +----------------------------------+----------+
