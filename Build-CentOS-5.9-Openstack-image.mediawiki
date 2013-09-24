@@ -65,6 +65,9 @@ ONBOOT="yes"
 TYPE="Ethernet"
 </pre>
 
+Edit /etc/rc.d/rc.local
+add resize2fs to grab all the drive space allocated.
+
 ==Prepare the images for upload==
 ===Change the root password and create an initram with virtio drivers===
 You will need to copy modprobe.conf from your native 5.9 system - mkinitrd fails otherwise.
