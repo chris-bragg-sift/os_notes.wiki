@@ -1,0 +1,16 @@
+# GlusterFS shared space for vm instances 
+
+Check /var/log/libvirt/libvirtd.log
+
+if there is an error like this...
+
+ 2013-09-24 08:53:57.005+0000: 4892: error : qemuProcessReadLogOutput:1474 : internal error Process exited  while reading console log output: chardev: opening backend "file" failed
+ 2013-09-24 08:53:57.006+0000: 4892: error : virNWFilterDHCPSnoopEnd:2131 : internal error ifname "vnet0" not in key map
+ 2013-09-24 08:53:57.019+0000: 4892: error : virNetDevGetIndex:653 : Unable to get index for interface vnet0: No such device
+ 2013-09-24 08:57:34.820+0000: 4894: warning : x86Decode:1338 : Preferred CPU model kvm32 not allowed by hypervisor; closest s
+
+It is the fact SELINUX is enabled. ! disable selinux 
+
+# /etc/selinux/config  
+to disabled
+# setenforce 0
