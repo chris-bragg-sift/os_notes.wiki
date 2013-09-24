@@ -24,6 +24,10 @@ If you have a problem with RPM keys.
 wget http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-6
 rpm --root=/mnt/centos-image --import http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-6
 </pre>
+
+Install the epel.repo for this distro. Then install the cloud init apps.
+<pre>yum --installroot=/mnt/centos-image install cloud-init</pre>
+
 ==Configuring the OS==
 ===Post install configuration===
 
