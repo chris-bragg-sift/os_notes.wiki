@@ -57,3 +57,11 @@ keystone user-list
 
 keystone user-role-add --user-id 4670ababa75d4f4c8a001c140d948a8c --role-id 607b5fafd7b64b10b52b6ea863383d27 --tenant-id 25f2f8121a2f4c1e83c14ee67a174d5a
 </pre>
+
+===Assigning large static networks to flat network===
+In order to assign a large network to a flat network using nova.
+<pre>nova-manage network create --fixed_range_v4=10.0.0.0/16
+                           --bridge_interface=br100
+                           --num_networks=1 --label=private
+                           --network_size=65536</pre>
+The key to allocation is the --network_size flag.
