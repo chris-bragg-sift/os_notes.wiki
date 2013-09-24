@@ -96,6 +96,12 @@ cp /mnt/centos-image/boot/vmlinuz* ~/centos-image/
 umount /mnt/centos-image
 </pre>
 
+===sysprep for virtualisation===
+Prepare image for uploading into glance.
+<pre>
+virt-sysprep --no-selinux-relabel -a centos.img
+virt-sparsify --convert qcow2 --compress centos.img centos59.qcow2
+</pre>
 ===Use the glance command to send the kernel and initram to the glance server===
 <pre>
 glance add name="centos59-kernel" is_public=true container_format=aki disk_format=aki < ~/centos-image/vmlinuz*
