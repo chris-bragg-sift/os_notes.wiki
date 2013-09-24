@@ -11,6 +11,6 @@ if there is an error like this...
 
 It is the fact SELINUX is enabled. ! disable selinux 
 
-# /etc/selinux/config  
+ /etc/selinux/config  
 to disabled
-# setenforce 0
+ setenforce 0
