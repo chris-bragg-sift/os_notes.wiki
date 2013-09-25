@@ -87,6 +87,9 @@ Set the root passwd - if there is a problem  "Authentication token manipulation 
 pwconv
 passwd
 </pre>
+Add modprobe item to rc.local hack.
+<pre>modprobe acpiphp</pre>
+allow for drive additions without reboot from cinder.
 Build kernel and ramdisk.
 <pre>
 mkinitrd --with virtio_pci --with virtio_ring --with virtio_blk --with virtio_net --with virtio_balloon --with virtio -f /boot/initramfs-$(ls /lib/modules/).img $(ls /lib/modules/)
