@@ -65,3 +65,11 @@ In order to assign a large network to a flat network using nova.
                            --num_networks=1 --label=private
                            --network_size=65536</pre>
 The key to allocation is the --network_size flag.
+
+===Console hangs openstack nova compute stops working===
+This can be caused by the order of restarting nova services.
+openstack-nova-conductor must always be restart before openstack-nova-compute.
+Error log example in nova/compute.log
+<pre>
+2013-09-25 09:44:32.813 11810 TRACE nova.openstack.common.threadgroup Timeout: Timeout while waiting on RPC response - topic: "conductor", RPC method: "security_group_get_by_instance" info: "<unknown>"
+</pre>
