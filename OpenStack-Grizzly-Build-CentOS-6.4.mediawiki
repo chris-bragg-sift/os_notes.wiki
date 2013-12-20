@@ -302,3 +302,31 @@ you may want to add a compute node. Well that is where the trouble begins.
 you must add 
   iptables -A POSTROUTING -t mangle -p udp --dport 68 -j CHECKSUM --checksum-fill
 for dhcp discover on local compute controller.
+
+===Gluster FS implementation===
+
+To create a new gluster partition.
+
+Install gluster apps
+Ensure glusterd running
+
+Format a partition on each server.
+
+   mkfs.xfs /dev/partition
+
+mount your partition by setting up fstab
+   /dev/mapper/volume /export/gluster xfs noatime,nodiratime,nobarrier,logbufs=8 0 0
+   mount -a
+
+Create the gluster volume (this creates a replicated volume between 2 servers.
+  gluster volume create testvolume replica 2 transport tcp hostname1:/export/gluster hostname2:/export/gluster
+
+If you get the error
+   GlusterFS: {path} or a prefix of it is already part of a volume
+
+Run the following commands on your mounted partition before trying to create new volume.
+    setfattr -x trusted.glusterfs.volume-id $brick_path
+    setfattr -x trusted.gfid $brick_path
+    rm -rf $brick_path/.glusterfs
+
+Try again.
