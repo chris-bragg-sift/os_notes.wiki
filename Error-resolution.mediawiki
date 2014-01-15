@@ -142,4 +142,16 @@ If they are inactive bring them up.
 You will then have to stop tgtd by using kill command then start again.
 Cinder should then work after this.
 
+===Fix virtual machine disk issues===
+You get a horrible error.
+     EXT3-fs error (device dm-0): ext3_readdir: bad entry in directory #5556142: rec_len is smaller than minimal - offset=0, inode=2553887680, rec_len=0, name_len=0
+
+find your guest vm by id from openstack.
+
+You can shutdown vm and mount the disk image locally on the host.
+mount the image remove files or fsck.
+
+     guestmount -a disk -m /dev/sda /mnt/tmp
+
+
 
