@@ -1,3 +1,6 @@
+==Howto based on other peoples hard work==
+Comes with no guarantees.
+
 ==Create and block file with 1GB size==
 <pre>
 mkdir ~/centos-image
@@ -72,6 +75,11 @@ exit
 cp /mnt/centos-image/boot/initramfs-$(ls /mnt/centos-image/lib/modules/).img ~/centos-image/
 cp /mnt/centos-image/boot/vmlinuz* ~/centos-image/
 umount /mnt/centos-image
+</pre>
+
+===Prepare image for upload into glance===
+<pre>
+virt-sparsify --convert qcow2 --compress centos65.img centos65.img.qcow2
 </pre>
 
 ===Use the glance command to send the kernel and initram to the glance server===
