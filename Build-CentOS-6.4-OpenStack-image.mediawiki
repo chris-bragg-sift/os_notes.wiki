@@ -3,6 +3,8 @@ This howto is put together from various sources and therefore comes with no
 guarantee, warranty or assurance and can probably be improved. But having said that 
 it works for me.
 
+Build on a native 6.x CentOS server.
+
 ==Create and block file with 1GB size==
 <pre>
 mkdir ~/centos-image
