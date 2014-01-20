@@ -1,5 +1,7 @@
 ==Howto based on other peoples hard work==
-Comes with no guarantees.
+This howto is put together from various sources and therefore comes with no 
+guarantee, warranty or assurance and can probably be improved. But having said that 
+it works for me.
 
 ==Create and block file with 1GB size==
 <pre>
@@ -69,6 +71,7 @@ passwd
 mkinitrd --with virtio_pci --with virtio_ring --with virtio_blk --with virtio_net --with virtio_balloon --with virtio -f /boot/initramfs-$(ls /lib/modules/).img $(ls /lib/modules/)
 exit
 </pre>
+The driver part may not be necessary.
 
 ===Copy the kernel and initram to image directory===
 <pre>
@@ -78,8 +81,9 @@ umount /mnt/centos-image
 </pre>
 
 ===Prepare image for upload into glance===
+This converts the image to qcow2 and compresses saving space in glance.
 <pre>
-virt-sparsify --convert qcow2 --compress centos65.img centos65.img.qcow2
+virt-sparsify --convert qcow2 --compress centos.img centos.img.qcow2
 </pre>
 
 ===Use the glance command to send the kernel and initram to the glance server===
