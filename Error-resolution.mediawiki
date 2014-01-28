@@ -154,4 +154,26 @@ mount the image remove files or fsck.
      guestmount -a disk -m /dev/sda /mnt/tmp
 
 
+===TOTAL shutdown===
+
+If you need to close the system down - we need to follow these steps.
+
+In the event of iscsi crash and loss of images...
+log into server and manually shut down everything in virsh.
+
+   virsh destroy vm
+
+This ensures the vm is completely dead and does not corrupt any system data -
+do NOT attempt to run any restart or hard reboot options in OS interface.
+
+Stop all openstack services 
+
+unmount the /var/lib/nova/instances volume
+
+Stop glusterfs on on all nodes
+
+stop iscsi - reboot system.
+
+follow the start up order as follows.
+
 
