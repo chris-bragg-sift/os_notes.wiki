@@ -154,7 +154,7 @@ mount the image remove files or fsck.
      guestmount -a disk -m /dev/sda /mnt/tmp
 
 
-===TOTAL shutdown===
+===TOTAL shutdown - loss of backend storage - power cut===
 
 If you need to close the system down - we need to follow these steps.
 
