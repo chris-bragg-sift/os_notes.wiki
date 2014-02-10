@@ -101,6 +101,17 @@ glance index
 
 ===Upload the OS image relating the kenrel id and ramdisk id like follow===
 <pre>
+glance image-update \
+--name="centos65" \
+--is-public=true \
+--is-protected=false \
+--container-format=ami \
+--property kernel_id=id=894f0a1b-8ffc-46e0-b8e4-5d3d3a0ede5d \
+--property ramdisk_id=7b29442a-593a-441c-8cf5-77f56c575fa9 \
+--file ./centos65.img.qcow2 centos65
+</pre>
+DEPRECATED METHOD
+<pre>
 glance add name="centos.img" is_public=true container_format=ami disk_format=ami kernel_id=XXX ramdisk_id=XXX <  ~/centos-image/centos.img
 </pre>
 
