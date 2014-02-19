@@ -176,4 +176,7 @@ stop iscsi - reboot system.
 
 follow the start up order as follows.
 
+===Upgrading OpenStack===
+
+
 
