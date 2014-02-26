@@ -137,7 +137,7 @@ glance image-update \
 --is-public=true \
 --is-protected=false \
 --container-format=ami \
---property kernel_id=id=894f0a1b-8ffc-46e0-b8e4-5d3d3a0ede5d \
+--property kernel_id=894f0a1b-8ffc-46e0-b8e4-5d3d3a0ede5d \
 --property ramdisk_id=7b29442a-593a-441c-8cf5-77f56c575fa9 \
 --file ./centos65.img.qcow2 centos65
 </pre>
