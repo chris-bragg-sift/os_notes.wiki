@@ -90,7 +90,7 @@ virt-sparsify --convert qcow2 --compress centos.img centos.img.qcow2
 
 ===Use the glance command to send the kernel and initram to the glance server===
 <pre>
-glance image-update \
+glance image-create \
 --name="centos-kernel64" \
 --is-public=true \
 --is-protected=false \
@@ -100,7 +100,7 @@ glance image-update \
 DEPRECATED
 glance add name="centos-kernel" is_public=true container_format=aki disk_format=aki < ~/centos-image/vmlinuz*
 
-glance image-update \
+glance image-create \
 --name="centos-ramdisk64" \
 --is-public=true \
 --is-protected=false \
@@ -132,14 +132,14 @@ Now image is updated - update existing glance image with same ID.
 
 ===Upload the OS image relating the kenrel id and ramdisk id like follow===
 <pre>
-glance image-update \
+glance image-create \
 --name="centos65" \
 --is-public=true \
 --is-protected=false \
 --container-format=ami \
 --property kernel_id=894f0a1b-8ffc-46e0-b8e4-5d3d3a0ede5d \
 --property ramdisk_id=7b29442a-593a-441c-8cf5-77f56c575fa9 \
---file ./centos65.img.qcow2 centos65
+--file ./centos65.img.qcow2
 </pre>
 DEPRECATED METHOD
 <pre>
