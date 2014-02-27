@@ -179,4 +179,19 @@ follow the start up order as follows.
 ===Upgrading OpenStack===
 
 
+===Checksum instance boot error===
+This is only caused when a glance image file in /var/lib/glance/images
+has changed and is an AMI or AKI file which is linked into all
+running systems.
+
+This has to be fixed in the glance database image table 
+<pre>md5sum diskimage</pre>
+for new checksum.
+
+===Reset a vm in ERROR state===
+Several options for a vm in error state- once you have established the problem in compute.log
+
+<pre>nova reset-state --active instanceid</pre>
+you should then be able to hard reboot the instance
+<pre>nova reboot --hard instanceid</pre>
 
