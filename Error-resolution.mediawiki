@@ -195,3 +195,10 @@ Several options for a vm in error state- once you have established the problem i
 you should then be able to hard reboot the instance
 <pre>nova reboot --hard instanceid</pre>
 
+{|
+|  Orange    ||   Apple   ||   more
+|-
+|   Bread    ||   Pie     ||   more
+|-
+|   Butter   || Ice cream ||  and more
+|}
