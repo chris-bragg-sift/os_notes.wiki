@@ -68,7 +68,7 @@ BUT
 <pre>nova-manage network create --fixed_range_v4=172.25.96.0/20
                            --bridge_interface=br100
                            --num_networks=1 --label=private
-                           --network_size=4096 <b>--multi-host=T</b></pre>
+                           --network_size=4096 **--multi-host=T**</pre>
 
 Should have assigned the network with multi_host enabled.
 <pre>nova network-create test --fixed-range-v4=192.168.0.0/24 
