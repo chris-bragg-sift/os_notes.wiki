@@ -212,3 +212,20 @@ you should then be able to hard reboot the instance
 |-
 |   Butter   || Ice cream ||  and more
 |}
+
+
+
+Fix nova vm in error state cannot reset-state --active and force-delete.
+
+  nova delete 529f7ecf-1796-4e3d-b387-5b78c9e3fd61
+Essentially updated the following table
+
+  update instance_info_caches updated_at="2014-12-02 17:06:31"  where instance_uuid='529f7ecf-1796-4e3d-b387-5b78c9e3fd61'; 
+
+  update instance_info_caches set deleted=0 where instance_uuid='529f7ecf-1796-4e3d-b387-5b78c9e3fd61';
+
+  update instance_info_caches set deleted_at=NULL where instance_uuid='529f7ecf-1796-4e3d-b387-5b78c9e3fd61';
+
+copied another set of meta data - gave it an unused ip address.
+
+  update instance_info_caches set network_info='[{"ovs_interfaceid": null, "network": {"bridge": "br100", "subnets": [{"ips": [{"meta": {}, "version": 4, "type": "fixed", "floating_ips": [], "address": "172.25.96.150"}], "version": 4, "meta": {"dhcp_server": "172.25.96.1"}, "dns": [{"meta": {}, "version": 4, "type": "dns", "address": "172.18.5.92"}], "routes": [], "cidr": "172.25.96.0/20", "gateway": {"meta": {}, "version": 4, "type": "gateway", "address": "172.25.96.1"}}, {"ips": [], "version": null, "meta": {"dhcp_server": null}, "dns": [], "routes": [], "cidr": null, "gateway": {"meta": {}, "version": null, "type": "gateway", "address": null}}], "meta": {"tenant_id": null, "should_create_bridge": true, "bridge_interface": "br100"}, "id": "109342fc-df0d-472a-83f7-28edabea51de", "label": "private"}, "devname": null, "qbh_params": null, "meta": {}, "address": "fa:16:3e:72:20:0b", "type": "bridge", "id": "5589a6b6-b10f-4938-9bad-63aaca70f3c3", "qbg_params": null}]' where instance_uuid='529f7ecf-1796-4e3d-b387-5b78c9e3fd61';
