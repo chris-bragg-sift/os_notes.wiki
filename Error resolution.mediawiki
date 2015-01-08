@@ -87,6 +87,25 @@ Error log example in nova/compute.log
 ===Live migration issues with glusterfs===
 Notes here to remind me of the stupid issues with live migration on Havana.
 
+Openstack complaining not enough space on target host- 
+you can over commit. eg even though OS thinks we are using the space
+the actual space usage is a lot less.
+
+--disk-over-commit with caution.
+
+officecn04.uk.sift.com OS 96GB actual usage 61G
+
+nova live-migration 6050bfd7-c15f-43d3-afe8-77a42057c0d3 officecn04.uk.sift.com --block-migrate ( --disk-over-commit )
+
+we have 300 GB of drive space with tmp partitions we could delete and put 400G on officecn04
+would give us alot of space to grow - and officecn04 ironically seems more powerful than the 
+blades.
+
+This involves deleting (the correct partitions on the San and recreating a new partition moving 
+existing instances off existing partition to new partiition) something
+I have been putting off. 8| for obvious reasons.
+
+
 
 
 ===Formatting drives with 1% of reserved space===
