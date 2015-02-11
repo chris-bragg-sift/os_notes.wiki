@@ -248,3 +248,26 @@ Essentially updated the following table
 copied another set of meta data - gave it an unused ip address.
 
   update instance_info_caches set network_info='[{"ovs_interfaceid": null, "network": {"bridge": "br100", "subnets": [{"ips": [{"meta": {}, "version": 4, "type": "fixed", "floating_ips": [], "address": "172.25.96.150"}], "version": 4, "meta": {"dhcp_server": "172.25.96.1"}, "dns": [{"meta": {}, "version": 4, "type": "dns", "address": "172.18.5.92"}], "routes": [], "cidr": "172.25.96.0/20", "gateway": {"meta": {}, "version": 4, "type": "gateway", "address": "172.25.96.1"}}, {"ips": [], "version": null, "meta": {"dhcp_server": null}, "dns": [], "routes": [], "cidr": null, "gateway": {"meta": {}, "version": null, "type": "gateway", "address": null}}], "meta": {"tenant_id": null, "should_create_bridge": true, "bridge_interface": "br100"}, "id": "109342fc-df0d-472a-83f7-28edabea51de", "label": "private"}, "devname": null, "qbh_params": null, "meta": {}, "address": "fa:16:3e:72:20:0b", "type": "bridge", "id": "5589a6b6-b10f-4938-9bad-63aaca70f3c3", "qbg_params": null}]' where instance_uuid='529f7ecf-1796-4e3d-b387-5b78c9e3fd61';
+
+===Instructions for changing times on dhcp Openstack.
+
+Step 1) Edit /etc/nova/nova.conf on each host including the controller.
+
+   # dhcp_lease_time=3600 <--- change this.
+
+Step 2) Kill dnsmasq on the host usually 2 threads.
+
+   # ps ax | grep dns
+
+   9107 ? S 0:50 /usr/sbin/dnsmasq --strict-order --bind-interfaces --conf-file= --pid-  file=/var/lib/nova/networks/nova-br100.pid --listen-address=172.25.96.1 --except-interface=lo --dhcp-range=set:private,172.25.96.2,static,255.255.240.0,3600s --dhcp-lease-max=4096 --dhcp-hostsfile=/var/lib/nova/networks/nova-br100.conf --dhcp-script=/usr/bin/nova-dhcpbridge --leasefile-ro
+
+   9108 ? S 0:07 /usr/sbin/dnsmasq --strict-order --bind-interfaces --conf-file= --pid-file=/var/lib/nova/networks/nova-br100.pid --listen-address=172.25.96.1 --except-interface=lo --dhcp-range=set:private,172.25.96.2,static,255.255.240.0,3600s --dhcp-lease-max=4096 --dhcp-hostsfile=/var/lib/nova/networks/nova-br100.conf --dhcp-script=/usr/bin/nova-dhcpbridge --leasefile-ro
+
+   # kill -9 9107 9108
+
+
+Step 3) Restart openstack-nova-network service
+
+   # service openstack-nova-network restart
+
+After a few moments could be minutes the dnsmasq daemons should pop back up with the new lease time.
