@@ -20,55 +20,54 @@ You just need to create the role if there is an error in apache log.
 You can create a demo user as well and assign it to the demo project.
 <pre>keystone role-create --name=Member</pre>
 Then you can query the keystone db and create a demo user in the demo tenant.
-<pre>
-keystone role-list
-+----------------------------------+----------+
-|                id                |   name   |
-+----------------------------------+----------+
-| 9fe2ff9ee4384b1894a90878d3e92bab | _member_ |
-| 0071e346a66e4ba796e849f8b3a147c1 |  admin   |
-| cd7debdf447943d9910f3beda2f41dc6 |  member  |
-+----------------------------------+----------+
+   
+   keystone role-list
+   +----------------------------------+----------+
+   |                id                |   name   |
+   +----------------------------------+----------+
+   | 9fe2ff9ee4384b1894a90878d3e92bab | _member_ |
+   | 0071e346a66e4ba796e849f8b3a147c1 |  admin   |
+   | cd7debdf447943d9910f3beda2f41dc6 |  member  |
+   +----------------------------------+----------+
 
-keystone tenant-list
-+----------------------------------+-------------+---------+
-|                id                |     name    | enabled |
-+----------------------------------+-------------+---------+
-| 8ac4ea1352da4c2d9aab1d2d0d9caaa5 | SiftDigital |   True  |
-| 859f046f10c34897ad56128b15930a1f |    admin    |   True  |
-| 25f2f8121a2f4c1e83c14ee67a174d5a |     demo    |   True  |
-| 8cbc29e53d8e4651892d6afe6fd53687 |   service   |   True  |
-+----------------------------------+-------------+---------+
+   keystone tenant-list
+   +----------------------------------+-------------+---------+
+   |                id                |     name    | enabled |
+   +----------------------------------+-------------+---------+
+   | 8ac4ea1352da4c2d9aab1d2d0d9caaa5 | SiftDigital |   True  |
+   | 859f046f10c34897ad56128b15930a1f |    admin    |   True  |
+   | 25f2f8121a2f4c1e83c14ee67a174d5a |     demo    |   True  |
+   | 8cbc29e53d8e4651892d6afe6fd53687 |   service   |   True  |
+   +----------------------------------+-------------+---------+
 
-keystone user-create --name demo --pass "demo" --email ""
+   keystone user-create --name demo --pass "demo" --email ""
 
-keystone user-list
-+----------------------------------+--------+---------+-------+
-|                id                |  name  | enabled | email |
-+----------------------------------+--------+---------+-------+
-| d48cd282595d468fa067b7154919dc1b | admin  |   True  |       |
-| 5669ba4f0dbc4ef89c482147e2de3d63 | cinder |   True  |       |
-| 4670ababa75d4f4c8a001c140d948a8c |  demo  |   True  |       |
-| 4a5b12076397413099c70ed764b64b0f |  ec2   |   True  |       |
-| a6ae9728ed55437f8815c89557cc85f1 | glance |   True  |       |
-| f5a07767b43f48278aa5cf9b85f01a58 |  nova  |   True  |       |
-| d5e9ac2e1ac14eb290bc041a0cda9486 | swift  |   True  |       |
-+----------------------------------+--------+---------+-------+
+   keystone user-list
+   +----------------------------------+--------+---------+-------+
+   |                id                |  name  | enabled | email |
+   +----------------------------------+--------+---------+-------+
+   | d48cd282595d468fa067b7154919dc1b | admin  |   True  |       |
+   | 5669ba4f0dbc4ef89c482147e2de3d63 | cinder |   True  |       |
+   | 4670ababa75d4f4c8a001c140d948a8c |  demo  |   True  |       |
+   | 4a5b12076397413099c70ed764b64b0f |  ec2   |   True  |       |
+   | a6ae9728ed55437f8815c89557cc85f1 | glance |   True  |       |
+   | f5a07767b43f48278aa5cf9b85f01a58 |  nova  |   True  |       |
+   | d5e9ac2e1ac14eb290bc041a0cda9486 | swift  |   True  |       |
+   +----------------------------------+--------+---------+-------+
 
-keystone user-role-add --user-id 4670ababa75d4f4c8a001c140d948a8c --role-id 607b5fafd7b64b10b52b6ea863383d27 --tenant-id 25f2f8121a2f4c1e83c14ee67a174d5a
-</pre>
+   keystone user-role-add --user-id 4670ababa75d4f4c8a001c140d948a8c --role-id 607b5fafd7b64b10b52b6ea863383d27 --  tenant-id 25f2f8121a2f4c1e83c14ee67a174d5a
 
 ===Assigning large static networks to flat network===
 In order to assign a large network to a flat network using nova.
-<pre>nova-manage network create --fixed_range_v4=10.0.0.0/16
+  nova-manage network create --fixed_range_v4=10.0.0.0/16
                            --bridge_interface=br100
                            --num_networks=1 --label=private
-                           --network_size=65536</pre>
+                           --network_size=65536
 BUT
-<pre>nova-manage network create --fixed_range_v4=172.25.96.0/20
+  nova-manage network create --fixed_range_v4=172.25.96.0/20
                            --bridge_interface=br100
                            --num_networks=1 --label=private
-                           --network_size=4096 --multi-host=T</pre>
+                           --network_size=4096 --multi-host=T
 
 Should have assigned the network with multi_host enabled.
 <pre>nova network-create test --fixed-range-v4=192.168.0.0/24 
