@@ -20,6 +20,7 @@ rpm -i --root=/mnt/centos-image --nodeps http://mirror.centos.org/centos/5/os/x8
 </pre>
 
 ==Install the OS==
+Sometimes you need to install fewer items per run as a weird size error occurs.
 <pre>
 yum --installroot=/mnt/centos-image -y install wget bash rootfiles \
 yum pam postfix vim-minimal passwd grub kernel-xen openssh \
@@ -34,7 +35,7 @@ rpm --root=/mnt/centos-image --import http://mirror.centos.org/centos/RPM-GPG-KE
 
 Install the epel.repo for your version of CentOS. Then install the cloud-init apps.
 <pre>
-sudo yum install epel-release
+sudo yum --installroot=/mnt/centos-image install -y epel-release
 sudo yum --installroot=/mnt/centos-image install cloud-init</pre>
 
 ==Configuring the OS==
