@@ -76,6 +76,7 @@ TYPE="Ethernet"
 
 Edit /etc/rc.d/rc.local
 add resize2fs to grab all the drive space allocated.
+<pre>sudo vim /mnt/centos-image/etc/rc.d/rc.local</pre>
 
 ==Prepare the images for upload==
 ===Change the root password and create an initram with virtio drivers===
