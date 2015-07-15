@@ -16,7 +16,7 @@ mkdir /mnt/centos-image
 mount -o loop ~/centos-image/centos.img /mnt/centos-image
 mkdir -p /mnt/centos-image/var/lib/rpm
 rpm --rebuilddb --root=/mnt/centos-image
-rpm -i --root=/mnt/centos-image --nodeps http://mirror.centos.org/centos/5.9/os/x86_64/CentOS/centos-release-5-9.el5.centos.1.x86_64.rpm
+rpm -i --root=/mnt/centos-image --nodeps http://mirror.centos.org/centos/5/os/x86_64/CentOS/centos-release-5-11.el5.centos.x86_64.rpm
 </pre>
 
 ==Install the OS==
