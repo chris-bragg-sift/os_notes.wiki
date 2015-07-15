@@ -33,7 +33,9 @@ rpm --root=/mnt/centos-image --import http://mirror.centos.org/centos/RPM-GPG-KE
 </pre>
 
 Install the epel.repo for your version of CentOS. Then install the cloud-init apps.
-<pre>yum --installroot=/mnt/centos-image install cloud-init</pre>
+<pre>
+sudo yum install epel-release
+sudo yum --installroot=/mnt/centos-image install cloud-init</pre>
 
 ==Configuring the OS==
 ===Post install configuration===
