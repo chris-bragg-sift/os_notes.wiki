@@ -24,7 +24,7 @@ rpm -i --root=/mnt/centos-image --nodeps http://mirrors.arsc.edu/centos/6/os/x86
 ==Install the OS==
 <pre>
 yum --installroot=/mnt/centos-image install -y rpm-build yum initscripts kernel passwd \
-dhclient openssh-clients openssh-server vim-minimal vim-common vim-enhanced wget rsync
+dhclient openssh-clients openssh-server vim-minimal vim-common vim-enhanced wget rsync libselinux selinux.policy
 </pre>
 If you have a problem with RPM keys.
 <pre>
@@ -37,6 +37,9 @@ Install the epel.repo for this distro. Then install the cloud init apps.
 
 ==Configuring the OS==
 ===Post install configuration===
+
+<li>/mnt/centos-image/etc/selinux/config</li>
+Set to false
 
 <li>/mnt/centos-image/etc/fstab</li>
 <pre>
@@ -64,6 +67,14 @@ NM_CONTROLLED="yes"
 ONBOOT="yes"
 TYPE="Ethernet"
 </pre>
+
+<li>/mnt/centos-image/etc/resolv.conf/</li>
+Add a resolv.conf file
+<pre>
+nameserver 172.25.96.1
+</pre>
+
+
 
 ==Prepare the images for upload==
 ===Change the root password and create an initram with virtio drivers===
@@ -150,6 +161,10 @@ glance add name="centos.img" is_public=true container_format=ami disk_format=ami
 <pre>
 glance index
 </pre>
+
+===Yum rpmdb altered outside of database===
+Update the yum repo to get rid of this error.
+<pre>yum history sync</pre>
 
 ==References==
 http://www.serverschool.com/dedicated-servers/how-to-build-a-chroot-environment-in-centos/<br>
